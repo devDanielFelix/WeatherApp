@@ -1,27 +1,40 @@
-import { BrowserRouter, Route, Routes } from "react-router-dom";
-import Header from "./Components/Header";
-import Home from "./Pages/Home";
-import About from "./Pages/About";
-import Footer from "./Components/Footer";
-import NotFound from "./Pages/NotFound";
-
+import { useEffect, useState } from "react";
 
 function WeatherApp() {
+  const [city, setCity] = useState("New York");
+  const [weatherData, setWeatherData] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    const fetchWeather = async () => {
+      setLoading(true);
+      try {
+
+      } catch (e) {
+        setError('Error;', e)
+      } finally {
+        setLoading(false);
+      }
+    };
+
+  }, [city]);
+  
   return (
-
-    
-    <BrowserRouter>
-    
-      <Header />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/about" element={<About />} />
-        <Route path="*" element={<NotFound />} />
-      </Routes>
-      <Footer />
-
-      
-    </BrowserRouter>
+    <div className="app">
+      <div className="container">
+        <SearchBar onSearch={(city) => setCity(city)} />
+        {loading && <p>Loading...</p>}
+        {error && <p>Error: {error}</p>}
+        {weatherData && (
+          <>
+            <CurrentWeather />
+            <HourlyForecast />
+            <WeeklyForecast />
+          </>
+        )}
+      </div>
+    </div>
   );
 }
 
