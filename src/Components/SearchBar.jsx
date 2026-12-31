@@ -10,6 +10,7 @@ const SearchBar = ({ onSearch }) => {
       setCity("");
     }
   };
+  
   return (
     <form onSubmit={handleSubmit}>
       <button
