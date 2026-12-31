@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { getWeatherData } from "./api";
 
 function WeatherApp() {
   const [city, setCity] = useState("New York");
@@ -9,14 +10,27 @@ function WeatherApp() {
   useEffect(() => {
     const fetchWeather = async () => {
       setLoading(true);
+      setError('');
       try {
+        const data = await getWeatherData(city);
+
+        const { mintemp_c, maxtemp_c} = data.forecast.forecastday[0].day;
+
+        setWeatherData({
+          current: {...data.current, mintemp_c, maxtemp_c },
+          hourly: data.forecast.forecasday[0].day,
+          weekly: data.forecast.forecastday.slice(1),
+          location: data.location,
+        });
 
       } catch (e) {
-        setError('Error;', e)
+        setError('Error fetching weather data');
       } finally {
         setLoading(false);
       }
     };
+
+    fetchWeather();
 
   }, [city]);
   
@@ -28,9 +42,11 @@ function WeatherApp() {
         {error && <p>Error: {error}</p>}
         {weatherData && (
           <>
-            <CurrentWeather />
-            <HourlyForecast />
-            <WeeklyForecast />
+            <CurrentWeather data={weatherData.current}
+              location={weatherData.location}
+            />
+            <HourlyForecast data={weatherData.hourly} />
+            <WeeklyForecast data={weatherData.weekly} />
           </>
         )}
       </div>
