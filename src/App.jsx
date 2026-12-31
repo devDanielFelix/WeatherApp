@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { getWeatherData } from "./api";
+import SearchBar from "./Components/SearchBar";
 
 function WeatherApp() {
   const [city, setCity] = useState("New York");
@@ -37,7 +38,7 @@ function WeatherApp() {
   return (
     <div className="app">
       <div className="container">
-        <SearchBar onSearch={(city) => setCity(city)} />
+        <SearchBar onSearch={setCity} />
         {loading && <p>Loading...</p>}
         {error && <p>Error: {error}</p>}
         {weatherData && (
